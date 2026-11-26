@@ -1,11 +1,370 @@
-<!DOCTYPE html><!--  This site was created in Webflow. http://www.webflow.com  -->
-<html>
-    <head>
-        <title>Patrick Kennedy</title>
-     <meta charset="UTF-8" />
-     <meta http-equiv="refresh" content="0; URL=https://sites.google.com/view/patrick-kennedy/home" />
-   </head>
-   <body>
-     <p>This page has been moved. If you are not redirected within 3 seconds, please click <a href="https://sites.google.com/view/patrick-kennedy/home">here</a>.</p>
-   </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Patrick Kennedy | Economist, UCLA</title>
+  <meta name="description" content="Patrick Kennedy is an Assistant Professor of Economics at UCLA, a Faculty Research Fellow at the NBER, and an Academic Advisor at the Joint Committee on Taxation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* ---------- Colors: UCLA-toned navy. Dark page by default, light via the toggle.
+       The sidebar is one solid block of UCLA Darkest Blue in both themes. ---------- */
+    :root {
+      color-scheme: dark;
+      --bg: #09141d;        /* near-black with a teal-blue cast */
+      --surface: #0f1e2a;   /* abstract boxes */
+      --hair: #1b2c3a;
+      --ink: #e7edf2;       /* headings, titles */
+      --muted: #9fadba;     /* body text */
+      --faint: #6f8191;
+      --accent: #8bb8e8;    /* UCLA Lighter Blue */
+      --accent-2: #ffc72c;  /* UCLA Gold, used sparingly */
+      --chip: #12222f;
+      --side-bg: #003b5c;   /* UCLA Darkest Blue */
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff; --surface: #f4f7f9; --hair: #e1e7ec;
+      --ink: #2c3640; --muted: #6b7782; --faint: #94a0aa;
+      --accent: #005587; --accent-2: #9a6b00; --chip: #eef2f5;
+    }
+    /* Light text inside the blue sidebar, whatever the theme */
+    .side {
+      --ink: #ffffff; --muted: rgba(255,255,255,.74); --faint: rgba(255,255,255,.55);
+      --accent: #ffffff; --hair: rgba(255,255,255,.16); --chip: rgba(255,255,255,.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--muted);
+      font-family: Archivo, system-ui, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .display { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
+
+    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+    /* ---------- Sidebar: solid blue, round photo, menu ---------- */
+    .side {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      background: var(--side-bg); padding: 48px 28px 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .photo {
+      width: 168px; height: 168px; border-radius: 50%; overflow: hidden; flex: none;
+      border: 6px solid rgba(255,255,255,.16); background: var(--chip); margin-bottom: 34px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; font-weight: 600; color: var(--faint);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .side-name { display: none; }
+    .nav a {
+      display: block; padding: 7px 0; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase;
+      font-size: 17px; font-weight: 500; letter-spacing: .08em; color: var(--muted);
+    }
+    .nav a:hover { color: var(--ink); text-decoration: none; }
+    .nav a.active { color: #fff; }
+    .side-foot { margin-top: auto; padding-top: 24px; font-size: 12px; color: var(--faint); }
+    .theme-btn {
+      background: none; border: 1px solid var(--hair); color: var(--muted); border-radius: 999px;
+      padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer; margin-top: 10px;
+    }
+    .theme-btn:hover { color: var(--ink); }
+
+    /* ---------- Main ---------- */
+    main { padding: 64px 72px 80px; max-width: 900px; }
+    .hero-name { font-size: 76px; font-weight: 700; line-height: .95; letter-spacing: .01em; color: var(--ink); margin: 0 0 10px; }
+    .hero-name span { color: var(--accent); }
+    .subheading { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .06em;
+      font-size: 17px; font-weight: 500; color: var(--faint); margin: 0 0 30px; }
+    .subheading a { color: var(--accent); }
+    .subheading .sep { margin: 0 8px; }
+    #about p { margin: 0 0 12px; max-width: 680px; }
+    .roles-line a { color: var(--ink); }
+    .interests { margin: 4px 0 26px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .interests li { background: var(--chip); color: var(--muted); font-size: 13.5px; padding: 3px 11px; border-radius: 4px; }
+    .icons { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .icons a {
+      width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: var(--chip); color: var(--muted); transition: background .2s, color .2s;
+    }
+    .icons a:hover { background: var(--side-bg); color: #fff; text-decoration: none; }
+    .icons svg { width: 20px; height: 20px; }
+    .icons .cv { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .04em; }
+
+    section { margin-top: 64px; }
+    h2 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 40px; font-weight: 600;
+      letter-spacing: .02em; line-height: 1; color: var(--ink); margin: 0 0 30px; }
+    .paper { margin-bottom: 34px; }
+    .paper h3 { font-size: 18.5px; font-weight: 600; letter-spacing: -.005em; line-height: 1.35; margin: 0 0 4px; }
+    .paper h3 a { color: var(--ink); }
+    .paper h3 a:hover { color: var(--accent); }
+    .authors { font-size: 14.5px; margin: 0 0 2px; }
+    .authors a { color: var(--muted); border-bottom: 1px dotted var(--faint); }
+    .authors a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var(--ink); }
+    .venue { font-size: 14.5px; margin: 0 0 7px; font-style: italic; }
+    .venue b { color: var(--ink); font-weight: 500; }
+    .note { color: var(--accent-2); font-style: normal; font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 13.5px; }
+    .links > * + *::before { content: "·"; color: var(--faint); margin: 0 9px; display: inline-block; }
+    .links button { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; }
+    .links button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .abstract { display: none; margin: 10px 0 0; padding: 12px 16px; font-size: 14.5px; line-height: 1.65;
+      background: var(--surface); border-left: 2px solid var(--accent); text-align: justify; }
+    .abstract.open { display: block; }
+    footer { margin-top: 64px; font-size: 12.5px; color: var(--faint); }
+
+    /* ---------- Phones and tablets: sidebar becomes a top bar ---------- */
+    @media (max-width: 900px) {
+      .shell { display: block; }
+      .side { position: sticky; top: 0; z-index: 5; height: auto; flex-direction: row; flex-wrap: wrap;
+        align-items: center; text-align: left; padding: 10px 16px; gap: 6px 12px; }
+      .photo { width: 40px; height: 40px; border-width: 2px; margin: 0; font-size: 15px; }
+      .side-name { display: block; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase;
+        font-size: 20px; font-weight: 600; color: #fff; letter-spacing: .03em; margin-right: auto; }
+      .nav { display: flex; flex-wrap: wrap; gap: 0 16px; width: 100%; order: 3; }
+      .nav a { font-size: 15px; padding: 2px 0; }
+      .side-foot { margin: 0; padding: 0; order: 2; }
+      .side-foot .updated { display: none; }
+      .theme-btn { margin: 0; }
+      main { padding: 32px 16px 56px; }
+      .hero-name { font-size: 50px; }
+      .subheading { font-size: 15px; margin-bottom: 24px; }
+      h2 { font-size: 32px; }
+      section { margin-top: 48px; }
+      .abstract { text-align: left; }
+    }
+
+    /* ---------- Own identity: serif headings, left-aligned sidebar, framed portrait ---------- */
+    :root { --serif: "Source Serif 4", Georgia, serif; }
+    .hero-name { font-family: var(--serif); text-transform: none; font-size: 58px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; color: var(--ink); margin: 0 0 12px; }
+    .subheading { font-family: Archivo, sans-serif; font-size: 12.5px; letter-spacing: .14em; font-weight: 500; }
+    .subheading .sep { color: var(--accent-2); }
+    #about p:first-of-type { margin-top: 0; }
+    .roles-line + p { margin-bottom: 26px !important; }
+    section + section { margin-top: 0; padding-top: 72px; }
+    #select-publications { margin-top: 72px; }
+    section + section, #select-publications { border-top: 1px solid var(--hair); }
+    #select-publications { padding-top: 48px; }
+    section + section { margin-top: 48px; padding-top: 48px; }
+    h2 { font-family: var(--serif); text-transform: none; font-size: 30px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 26px; }
+    .side { align-items: stretch; text-align: left; padding: 40px 28px 24px; }
+    .photo { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 6px; border: 0; margin-bottom: 30px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+    .nav a { font-family: Archivo, sans-serif; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400;
+      padding: 6px 0 6px 12px; border-left: 2px solid transparent; }
+    .nav a.active { border-left-color: #ffc72c; font-weight: 600; }
+    .icons a { border-radius: 8px; width: 42px; height: 42px; }
+    .icons .cv { font-family: Archivo, sans-serif; font-size: 13px; font-weight: 700; }
+    @media (max-width: 900px) {
+      .side { padding: 10px 16px; align-items: center; }
+      .photo { width: 40px; height: 40px; aspect-ratio: auto; border-radius: 50%; margin: 0; }
+      .side-name { font-family: var(--serif); text-transform: none; font-size: 19px; letter-spacing: 0; }
+      .nav a { border: 0; padding: 2px 0; font-size: 14px; }
+      .hero-name { font-size: 40px; }
+      h2 { font-size: 25px; }
+      section + section, #select-publications { margin-top: 40px; padding-top: 36px; }
+      .subheading { font-size: 11.5px; letter-spacing: .1em; }
+      .sep-mail { display: none; }
+      .sub-mail { display: block; margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="photo">
+      <!-- Photo lives at img/profile.jpg in the repo. Initials show if it is missing. -->
+      <img src="img/profile.jpg" alt="Patrick Kennedy" onerror="this.parentNode.textContent='PK';">
+    </div>
+    <span class="side-name">Patrick Kennedy</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" class="active">About</a>
+      <a href="#select-publications">Select Publications</a>
+      <a href="#working-papers">Working Papers</a>
+      <a href="#other-publications">Other Publications</a>
+    </nav>
+    <div class="side-foot">
+      <div class="updated">Updated November 2026</div>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Switch between light and dark mode">Light / Dark</button>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about" style="margin-top:0">
+      <h1 class="hero-name">Patrick Kennedy</h1>
+      <div class="subheading">
+        Department of Economics<span class="sep">·</span>UCLA<span class="sep sep-mail">·</span><a class="sub-mail" href="mailto:pkennedy@econ.ucla.edu">pkennedy@econ.ucla.edu</a>
+      </div>
+      <p class="roles-line">I am an Assistant Professor of Economics at <a href="https://economics.ucla.edu/" target="_blank" rel="noopener">UCLA</a>, a Faculty Research Fellow at the <a href="https://www.nber.org/" target="_blank" rel="noopener">NBER</a>, and an Academic Advisor at the <a href="https://www.jct.gov/" target="_blank" rel="noopener">Joint Committee on Taxation</a>.</p>
+      <p>I work in the field of public economics. My research uses methods from public finance, labor, and spatial economics to study the effects of public policies on firms, workers, and places.</p>
+      <ul class="icons">
+        <li><a href="https://patrick-kennedy.github.io/files/PKennedy_CV.pdf" target="_blank" rel="noopener" title="CV" aria-label="CV"><span class="cv">CV</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=YJzIQooAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.5 9.55V16c0 2.21 2.91 4 6.5 4s6.5-1.79 6.5-4v-3.45L12 16.1l-6.5-3.55Z"/></svg></a></li>
+        <li><a href="mailto:pkennedy@econ.ucla.edu" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section id="select-publications">
+      <h2>Select Publications</h2>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/KDLM_TCJA_AER_2026.pdf" target="_blank" rel="noopener">Corporate Tax Cuts, Firm Growth, and Workers' Earnings</a></h3>
+        <p class="authors">with <a href="https://www.federalreserve.gov/econres/christine-l-dobridge.htm" target="_blank" rel="noopener">Christine Dobridge</a>, Paul Landefeld, and <a href="https://www.nber.org/people/jake_mortenson" target="_blank" rel="noopener">Jake Mortenson</a></p>
+        <p class="venue"><b>American Economic Review</b>, 2026</p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://doi.org/10.1257/aer.20240404" target="_blank" rel="noopener">Published version</a>
+          <a href="https://patrick-kennedy.github.io/files/KDLM_TCJA_AER_2026.pdf" target="_blank" rel="noopener">PDF</a>
+          <a href="https://patrick-kennedy.github.io/files/KLDM_AER_2026_Appendix.pdf" target="_blank" rel="noopener">Appendix</a>
+          <a href="https://patrick-kennedy.github.io/files/KDLM_AER_2026_slides.pdf" target="_blank" rel="noopener">Slides</a>
+        </div>
+        <div class="abstract">We study the effects of the largest corporate income tax cut in US history on firms and workers. To identify causal effects, we use employer-employee matched tax records and event studies comparing similarly sized firms in the same industry that faced divergent tax changes due to their preexisting legal status. Tax cuts cause increases in firms' investment, sales, profits, employment, and payrolls, with earnings gains concentrated among highly paid workers. In the short run, 87 percent of private income gains flow to the top 10 percent of the income distribution.</div>
+      </article>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/RTP_FGKK_QJE_2020.pdf" target="_blank" rel="noopener">The Return to Protectionism</a></h3>
+        <p class="authors">with <a href="https://pfajgelbaum.scholar.ss.ucla.edu/" target="_blank" rel="noopener">Pablo Fajgelbaum</a>, <a href="https://campuspress.yale.edu/pennygoldberg/" target="_blank" rel="noopener">Penny Goldberg</a>, and <a href="https://economics.yale.edu/people/amit-khandelwal" target="_blank" rel="noopener">Amit Khandelwal</a></p>
+        <p class="venue"><b>Quarterly Journal of Economics</b>, 2020 · <span class="note">Lead article and editor's choice</span></p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/RTP_FGKK_QJE_2020.pdf" target="_blank" rel="noopener">PDF</a>
+          <a href="https://patrick-kennedy.github.io/files/RTP_appendix.pdf" target="_blank" rel="noopener">Appendix</a>
+          <a href="https://patrick-kennedy.github.io/files/RTP_slides.pdf" target="_blank" rel="noopener">Slides</a>
+          <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/KSOVSE" target="_blank" rel="noopener">Replication</a>
+          <a href="https://patrick-kennedy.github.io/files/RTP_bib.bib" target="_blank" rel="noopener">BibTeX</a>
+          <a href="https://cepr.org/voxeu/columns/return-protectionism" target="_blank" rel="noopener">VoxEU</a>
+        </div>
+        <div class="abstract">After decades of supporting free trade, in 2018 the United States raised import tariffs and major trade partners retaliated. We analyze the short-run impact of this return to protectionism on the U.S. economy. Import and retaliatory tariffs caused large declines in imports and exports. Prices of imports targeted by tariffs did not fall, implying complete pass-through of tariffs to duty-inclusive prices. The resulting losses to U.S. consumers and firms that buy imports was $51 billion, or 0.27% of GDP. We embed the estimated trade elasticities in a general-equilibrium model of the U.S. economy. After accounting for tariff revenue and gains to domestic producers, the aggregate real income loss was $7.2 billion, or 0.04% of GDP. Import tariffs favored sectors concentrated in politically competitive counties, and the model implies that tradeable-sector workers in heavily Republican counties were the most negatively affected due to the retaliatory tariffs.</div>
+      </article>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/FGKKT_2023.pdf" target="_blank" rel="noopener">The US-China Trade War and Global Reallocations</a></h3>
+        <p class="authors">with <a href="https://pfajgelbaum.scholar.ss.ucla.edu/" target="_blank" rel="noopener">Pablo Fajgelbaum</a>, <a href="https://campuspress.yale.edu/pennygoldberg/" target="_blank" rel="noopener">Penelopi Goldberg</a>, <a href="https://economics.yale.edu/people/amit-khandelwal" target="_blank" rel="noopener">Amit Khandelwal</a>, and Daria Taglioni</p>
+        <p class="venue"><b>American Economic Review: Insights</b>, 2023</p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/FGKKT_2023.pdf" target="_blank" rel="noopener">PDF</a>
+          <a href="https://patrick-kennedy.github.io/files/TWGR_slides.pdf" target="_blank" rel="noopener">Slides</a>
+          <a href="https://www.dropbox.com/scl/fi/d0ne2zu5wva0rz1x0du67/TWGR_monthlytariffs.zip?rlkey=rgbjw0mk9a783q9zumcu5d0r7&amp;dl=0" target="_blank" rel="noopener">Tariff data</a>
+          <a href="https://cepr.org/voxeu/columns/bystander-effect-us-china-trade-war" target="_blank" rel="noopener">VoxEU</a>
+        </div>
+        <div class="abstract">The US-China trade war created net export opportunities rather than simply shifting trade across destinations. Many "bystander" countries grew their exports of taxed products into the rest of the world (excluding US and China). Country-specific components of tariff elasticities, rather than specialization patterns, drove large cross-country variation in export growth of tariff-exposed products. The elasticities of exports to US-China tariffs identify whether a country's exports complement or substitute US or China and its supply curve's slope. Countries that operate along downward-sloping supplies whose exports substitute (complement) US and China are among the larger (smaller) beneficiaries of the trade war.</div>
+      </article>
+    </section>
+
+    <section id="working-papers">
+      <h2>Working Papers</h2>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/Kennedy_Wheeler_SF_2023.pdf" target="_blank" rel="noopener">High-End Housing and Gentrification: Evidence from a San Francisco Lottery</a></h3>
+        <p class="authors">with <a href="https://sites.google.com/view/harrison-wheeler" target="_blank" rel="noopener">Harrison Wheeler</a></p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/Kennedy_Wheeler_SF_2023.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+        <div class="abstract">In major cities throughout the United States and around the world, contentious debates over housing policy frequently focus on the extent to which high-end housing developments are a cause of gentrification. In this paper, we contribute novel empirical evidence to this debate by studying a unique lottery in the city of San Francisco that allowed a limited number of property owners to convert their buildings into high-end condominiums. Relying solely on exogenous variation from the lottery, we study the long-run effects of these developments on local home prices, demographics, and new business entry. Compared to losing lottery applicants, winners are vastly more likely to invest in alterations and renovations in their properties, to see their property values increase, to rent their properties to new tenants, and to sell them to new owners. The home values of adjacent buildings also increase. At the neighborhood level, conversions lead to higher resident incomes, home values, and rental prices, while also increasing the shares of the population that are White, young, college-educated, and working in information and professional services. Over time, new establishments specializing in education and professional services enter the neighborhood. We discuss economic interpretations of these results in the broader context of a local housing market where demand is high and supply is sharply constrained.</div>
+      </article>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/Kennedy_Wheeler_OZ_2022.pdf" target="_blank" rel="noopener">Neighborhood-Level Investment from the U.S. Opportunity Zone Program: Early Evidence</a></h3>
+        <p class="authors">with <a href="https://sites.google.com/view/harrison-wheeler" target="_blank" rel="noopener">Harrison Wheeler</a></p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/Kennedy_Wheeler_OZ_2022.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+        <div class="abstract">We use de-identified federal tax records from tax years 2019 and 2020 to document the first available evidence on the short-run response of financial capital to the Opportunity Zone (OZ) program, a federal place-based policy that provides tax incentives for capital investments in more than 8,000 low-income neighborhoods across the United States. We observe $41.5 billion of aggregate cumulative OZ investments by tax year 2020. Using a subsample of electronically filed returns covering 78% of total observed investment, we document three emerging patterns in the data. First, OZ capital is highly spatially concentrated. Second, among OZ-designated neighborhoods, investors report greater equity and property investments in neighborhoods with relatively higher incomes, home values, educational attainment, and pre-existing income and population growth. Third, OZ investors have extremely high incomes relative to the US population, implying that the direct distributional incidence of the tax subsidy benefits households in the 99th percentile of the national income distribution.</div>
+      </article>
+    </section>
+
+    <section id="other-publications">
+      <h2>Other Publications</h2>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/ETRs_DKLM_2023.pdf" target="_blank" rel="noopener">The TCJA and Domestic Corporate Tax Rates</a></h3>
+        <p class="authors">with <a href="https://www.federalreserve.gov/econres/christine-l-dobridge.htm" target="_blank" rel="noopener">Christine Dobridge</a>, Paul Landefeld, and <a href="https://www.nber.org/people/jake_mortenson" target="_blank" rel="noopener">Jake Mortenson</a></p>
+        <p class="venue"><b>National Tax Journal</b>, accepted (2025)</p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/ETRs_DKLM_2023.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+        <div class="abstract">We study changes in tax positions for U.S. C corporations following passage of the 2017 tax legislation commonly known as the Tax Cuts and Jobs Act (TCJA). While existing research has focused primarily on publicly traded companies, data limitations have prevented more holistic analyses of the corporate sector. Using a representative sample of U.S. corporate tax returns, we highlight how trends in effective tax rates (ETRs) and exposure to the legislation's main provisions varied for public, private, multinational, domestic, and large versus small firms. We document several novel facts, including that ETRs increased on average for privately held, domestic firms and for firms in the bottom 90% of the firm sales distribution after TCJA. In contrast, public, multinational, and large firms saw substantial ETR cuts on average. We find that firms' pre-TCJA exposure to changes in the corporate tax rate and treatment of net operating losses have the strongest correlation with post-TCJA ETR changes. Overall, the analysis underscores the divergent impacts of TCJA on different firm types and illuminates the economic scope and relative significance of TCJA's myriad provisions.</div>
+      </article>
+
+      <article class="paper">
+        <h3><a href="https://www.aeaweb.org/articles?id=10.1257/pandp.20241095" target="_blank" rel="noopener">Heterogeneity in Corporate Tax Incidence by Worker Characteristics</a></h3>
+        <p class="authors">with <a href="https://www.federalreserve.gov/econres/christine-l-dobridge.htm" target="_blank" rel="noopener">Christine Dobridge</a>, Paul Landefeld, and <a href="https://www.nber.org/people/jake_mortenson" target="_blank" rel="noopener">Jake Mortenson</a></p>
+        <p class="venue"><b>AEA Papers and Proceedings</b>, 2024</p>
+        <div class="links">
+          <a href="https://www.aeaweb.org/articles?id=10.1257/pandp.20241095" target="_blank" rel="noopener">Published version</a>
+        </div>
+      </article>
+
+      <article class="paper">
+        <h3><a href="https://patrick-kennedy.github.io/files/Kennedy_Prat_2019.pdf" target="_blank" rel="noopener">Where Do People Get Their News?</a></h3>
+        <p class="authors">with <a href="https://www.columbia.edu/~ap3116/" target="_blank" rel="noopener">Andrea Prat</a></p>
+        <p class="venue"><b>Economic Policy</b>, 2019</p>
+        <div class="links">
+          <button type="button" aria-expanded="false">Abstract</button>
+          <a href="https://patrick-kennedy.github.io/files/Kennedy_Prat_2019.pdf" target="_blank" rel="noopener">PDF</a>
+          <a href="https://patrick-kennedy.github.io/files/KennedyPrat_2019_slides.pdf" target="_blank" rel="noopener">Slides</a>
+          <a href="https://patrick-kennedy.github.io/files/KennedyPrat2019.zip" target="_blank" rel="noopener">Replication</a>
+          <a href="https://patrick-kennedy.github.io/files/news.bib" target="_blank" rel="noopener">BibTeX</a>
+        </div>
+        <div class="abstract">The media industry is unique in its ability to spread information that may influence the democratic process. This influence depends on where and how citizens get their political information. While previous research has examined news production and consumption on specific media platforms, such as newspapers, television, or the Internet, little is known about overall news consumption across platforms. To fill this gap, we use a model of media power and individual-level survey data on news consumption to estimate the potential electoral influence of major news organizations in 36 countries. Our analysis highlights three global patterns: high levels of concentration in media power, dominant rankings by television companies, and a link between socioeconomic inequality and information inequality. We also explore international differences in the role of public service broadcasting.</div>
+      </article>
+    </section>
+
+    <footer>© 2026 Patrick Kennedy</footer>
+  </main>
+</div>
+
+<script>
+  // Abstract toggles
+  document.querySelectorAll('.links button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var abs = btn.closest('.paper').querySelector('.abstract');
+      var open = abs.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Light / dark toggle
+  function toggleTheme() {
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme') || 'dark';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  }
+
+  // Highlight the section in view
+  var links = document.querySelectorAll('.nav a');
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+</script>
+</body>
 </html>
